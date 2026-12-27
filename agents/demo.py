@@ -40,7 +40,7 @@ def main(jobs: int = 3) -> int:
 
         chain = http.get("/api/audit/verify").json()
         rows = len(http.get("/api/dashboard/audit?limit=1000").json())
-        print(f"\n  Audit log: {rows} signed rows, hash chain intact: {chain['ok']}")
+        print(f"\n  Audit log: {rows} rows, hash chain intact: {chain['ok']}")
         print("  Tip: run 'python run.py server' in another window first to watch this live at "
               "http://127.0.0.1:8000/dashboard/")
     return 0
