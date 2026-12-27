@@ -119,6 +119,11 @@ def _has_module(name: str) -> bool:
 
 
 def main() -> int:
+    for stream in (sys.stdout, sys.stderr):  # Windows consoles: never crash on a non-ASCII name
+        try:
+            stream.reconfigure(encoding="utf-8", errors="replace")
+        except (AttributeError, ValueError):
+            pass
     parser = argparse.ArgumentParser(description="Agent Trust Network")
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("setup").set_defaults(func=cmd_setup)
