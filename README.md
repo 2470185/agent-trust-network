@@ -20,7 +20,7 @@ python -m venv .venv
 # macOS/Linux:  source .venv/bin/activate
 pip install -r requirements.txt
 python run.py setup      # creates .env with a random admin token
-python run.py test       # lint + 60 tests, including all 3 attacks
+python run.py test       # lint + all tests, including the 3 attacks
 ```
 
 ## See it work

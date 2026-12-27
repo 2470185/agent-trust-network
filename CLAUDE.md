@@ -4,7 +4,7 @@ Read this before every task in this repo. It describes the code as built; keep t
 
 ## How to work in this repo
 
-- The system is built and tested (60 tests). Today's work is understanding it, small changes and polish.
+- The system is built and tested (63 tests). Today's work is understanding it, small changes and polish.
 - When asked to explain a file, give 5 plain bullets, an analogy, and the one line of code that matters most.
   Finalists must explain and change this code live, so prefer simple, readable code over clever code.
 - Every number a judge might ask to change lives in `config.py`. No magic numbers elsewhere.

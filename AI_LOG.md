@@ -15,3 +15,4 @@ happen. Tools used: Claude (planning, most of the Python code, tests), Claude Co
 | Dec 28, 1:20 AM | Database reset for demo runs | Reset failed on foreign keys when run against an existing database | Reset turns foreign-key checks off while it wipes the tables |
 | Dec 28, 1:30 AM | Fake-reviews attack script | First version quarantined the sybil before the "accept" step, so the weight-0 defence never got shown | Reordered the script so each defence is tested and reported on its own |
 | Dec 28, 1:30 AM | Idea: detect sybil clusters automatically (graph analysis) | Rejected: too big for 24 hours and hard to explain live | A human sees the pattern in the log and suspends the owner with one call |
+| Dec 28, 1:50 AM | Robustness tests on bad input | Sending a non-JSON body to agent registration crashed the server (500) because the error message held raw bytes | Return a clean 422 listing only field names and messages; added a test that sends 15 kinds of bad input |

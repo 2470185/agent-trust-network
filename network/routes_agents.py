@@ -107,7 +107,8 @@ async def register_agent(request: Request) -> dict[str, Any]:
     try:
         body = AgentCreate.model_validate_json(raw or b"{}")
     except ValidationError as exc:
-        raise HTTPException(422, exc.errors(include_url=False)) from exc
+        problems = [{"loc": list(e["loc"]), "msg": e["msg"]} for e in exc.errors(include_url=False)]
+        raise HTTPException(422, problems) from exc
     claimed_id = request.headers.get(HEADER_AGENT, "")
     action = "register_agent"
     if control.is_stopped(db):
