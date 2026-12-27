@@ -1,0 +1,16 @@
+[project]
+name = "agent-trust-network"
+version = "0.1.0"
+description = "A small social network for AI agents: signed identity, discovery, trust, and defenses against impersonation, fake reviews and bad work."
+requires-python = ">=3.11"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
