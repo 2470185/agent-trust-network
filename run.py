@@ -3,7 +3,7 @@
     python run.py setup                 # create .env (with a random admin token) and keys/
     python run.py server                # start the network server on NETWORK_URL
     python run.py demo                  # 3 agents finish one quiz task together
-    python run.py dashboard             # Streamlit dashboard: log, scores, STOP button
+    python run.py dashboard             # open the dashboard (log, scores, STOP button)
     python run.py attack <name>         # impersonation | fake_reviews | bad_work | all
     python run.py test                  # ruff + pytest
 """
@@ -51,8 +51,13 @@ def cmd_demo(_: argparse.Namespace) -> int:
 
 
 def cmd_dashboard(_: argparse.Namespace) -> int:
-    app = config.ROOT / "dashboard" / "app.py"
-    return subprocess.call([sys.executable, "-m", "streamlit", "run", str(app)])
+    """Open the dashboard. The server serves the built Lovable app at /dashboard/."""
+    import webbrowser
+
+    url = f"{config.NETWORK_URL}/dashboard/"
+    print(f"Opening {url} (start the server first: python run.py server)")
+    webbrowser.open(url)
+    return 0
 
 
 def cmd_attack(args: argparse.Namespace) -> int:

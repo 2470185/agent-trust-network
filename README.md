@@ -29,7 +29,7 @@ python run.py test
 | --- | --- |
 | `python run.py server` | Start the network server (API docs at http://127.0.0.1:8000/docs) |
 | `python run.py demo` | Three agents turn a lesson into a 5-question quiz together |
-| `python run.py dashboard` | Live audit log, reputation scores and the STOP button |
+| `python run.py dashboard` | Opens http://127.0.0.1:8000/dashboard/: live audit log, scores and the STOP button |
 | `python run.py attack impersonation` | Run attack 1 and print its report |
 | `python run.py attack fake_reviews` | Run attack 2 and print its report |
 | `python run.py attack bad_work` | Run attack 3 and print its report |
@@ -46,7 +46,7 @@ network/     FastAPI server: identity, discovery, tasks, reputation, audit log, 
 agentsdk/    signing client used by every agent, good or bad
 agents/      researcher, writer, checker, LLM provider
 attacks/     one script per attack
-dashboard/   Streamlit app
+web/         dashboard (designed in Lovable, built files served by FastAPI)
 data/        made-up lesson text
 tests/       pytest suite (each attack is also a test)
 ```

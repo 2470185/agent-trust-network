@@ -21,3 +21,6 @@ venv/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Dashboard: keep web/dist (judges need no Node), ignore installs
+web/node_modules/

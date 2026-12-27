@@ -32,7 +32,8 @@ then survive three attacks: impersonation, fake reviews, bad work.
 - `agentsdk/` signing client used by good AND bad agents.
 - `agents/` researcher, writer, checker, `llm.py` (MockLLM default and deterministic; Groq optional via `.env`).
 - `attacks/` one script per attack, each prints a report and appends to `reports/attacks.md`.
-- `dashboard/` Streamlit: agents table, audit log with reasons, reputation chart, STOP/RESUME.
+- `web/` dashboard designed in Lovable (React + Vite). Built files in `web/dist/` are committed and
+  FastAPI serves them at `/dashboard/`, so judges need no Node. Prompt and API contract: `web/LOVABLE_PROMPT.md`.
 - Agents never talk to each other directly; everything goes through the server and is logged.
 
 ## Data model (SQLite)
@@ -81,7 +82,16 @@ Return the score parts so the log can show WHY an agent was picked.
 
 Audit log is hash-chained (`hash = sha256(prev_hash + row)`); `verify_chain()` finds the first broken row.
 Kill switch: global STOP (all agent routes 423), per-agent suspend, per-owner suspend.
-Control routes need `ADMIN_TOKEN`; agent keys cannot call them.
+Control routes need the `X-Admin-Token` header (value from `.env` `ADMIN_TOKEN`); agent keys cannot call them.
+
+## Dashboard API (read-only routes for `web/`, contract in `web/LOVABLE_PROMPT.md`)
+
+GET /api/dashboard/agents · GET /api/dashboard/audit?limit= · GET /api/audit/verify ·
+GET /api/dashboard/reputation/{agent_id} · GET /api/dashboard/tasks · GET /api/dashboard/attacks ·
+GET /api/control · POST /api/control/stop · POST /api/control/resume · POST /api/agents/{id}/suspend.
+Keep the JSON shapes exactly as in the contract so the Lovable UI works without changes.
+Serve `web/dist` with `StaticFiles(directory=..., html=True)` mounted at `/dashboard` only if the folder exists.
+Attack scripts write their results where `/api/dashboard/attacks` can read them (e.g. a table or reports/attacks.json).
 
 ## Attacks (`python run.py attack <name>`)
 
@@ -108,7 +118,7 @@ direct agent-to-agent messages.
 3. 1:00-3:30 AM 3 agents end to end (`python run.py demo` prints the quiz). HALFWAY CHECK 7 AM.
 4. 7:00-9:30 AM Trust + staking
 5. 9:30 AM-12:00 PM 3 attacks + tests
-6. 12:00-1:30 PM Dashboard
+6. 12:00-1:30 PM Dashboard: dashboard API routes + Lovable UI wired to them, `npm run build`, commit `web/dist/`
 7. 1:30-3:00 PM Polish + fresh-clone test on Windows. CODE FREEZE 3 PM.
 8. 3:00-5:00 PM Demo video, WRITEUP.md, AI_LOG.md. Submit by 6:30 PM (deadline 7 PM).
 
