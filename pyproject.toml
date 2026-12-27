@@ -5,8 +5,9 @@ description = "A small social network for AI agents: signed identity, discovery,
 requires-python = ">=3.11"
 
 [tool.ruff]
-line-length = 100
+line-length = 120
 target-version = "py311"
+extend-exclude = ["web"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP"]
@@ -14,3 +15,7 @@ select = ["E", "F", "I", "B", "UP"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-q"
+
+[tool.ruff.lint.flake8-bugbear]
+# FastAPI's Depends(...) in default arguments is the framework's normal pattern.
+extend-immutable-calls = ["fastapi.Depends", "network.identity.require"]

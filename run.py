@@ -6,6 +6,7 @@
     python run.py dashboard             # open the dashboard (log, scores, STOP button)
     python run.py attack <name>         # impersonation | fake_reviews | bad_work | all
     python run.py test                  # ruff + pytest
+    python run.py build-dashboard       # rebuild the Lovable dashboard into web/build (needs Node)
 """
 
 from __future__ import annotations
@@ -46,8 +47,9 @@ def cmd_server(_: argparse.Namespace) -> int:
 
 
 def cmd_demo(_: argparse.Namespace) -> int:
-    print("Not built yet: the end-to-end demo arrives in checkpoint 3.")
-    return 1
+    from agents.demo import main
+
+    return main()
 
 
 def cmd_dashboard(_: argparse.Namespace) -> int:
@@ -61,7 +63,44 @@ def cmd_dashboard(_: argparse.Namespace) -> int:
 
 
 def cmd_attack(args: argparse.Namespace) -> int:
-    print(f"Not built yet: the '{args.name}' attack arrives in checkpoint 5.")
+    from agents.runtime import network
+    from attacks import ATTACKS
+    from attacks.common import honest_world
+
+    names = list(ATTACKS) if args.name == "all" else [args.name]
+    with network() as (http, token):
+        print("Setting up a fresh network and running 3 honest jobs first, so the good agents have earned trust.")
+        world = honest_world(http, token)
+        reports = [ATTACKS[name](world) for name in names]
+    print("\n=== Summary ===")
+    for r in reports:
+        print(f"  {r.title:<28} {'DEFENDED' if r.defended else 'GOT THROUGH':<12} "
+              f"bad agent {r.rep_before:g} -> {r.rep_after:g} (naive: {r.naive_after:g})")
+    print(f"  Details: {config.REPORTS_DIR}")
+    return 0 if all(r.defended for r in reports) else 1
+
+
+def cmd_build_dashboard(_: argparse.Namespace) -> int:
+    """Build the Lovable dashboard and copy the static files to web/build (needs Node 20+)."""
+    web = config.ROOT / "web"
+    npm = shutil.which("npm")
+    if npm is None:
+        print("npm not found. Install Node.js 22 LTS, or use the committed web/build as it is.")
+        return 1
+    if not (web / "node_modules").exists():
+        # --legacy-peer-deps works around an npm crash on this project's dependency tree.
+        if subprocess.call([npm, "install", "--legacy-peer-deps", "--no-audit", "--no-fund"], cwd=web) != 0:
+            return 1
+    if subprocess.call([npm, "run", "build"], cwd=web) != 0:
+        return 1
+    for candidate in (web / "dist" / "client", web / ".output" / "public"):
+        if (candidate / "index.html").exists():
+            target = web / "build"
+            shutil.rmtree(target, ignore_errors=True)
+            shutil.copytree(candidate, target)
+            print(f"Dashboard built: {target} (served at /dashboard/)")
+            return 0
+    print("Build finished but no index.html was found.")
     return 1
 
 
@@ -90,6 +129,7 @@ def main() -> int:
     attack.add_argument("name", choices=(*ATTACKS, "all"))
     attack.set_defaults(func=cmd_attack)
     sub.add_parser("test").set_defaults(func=cmd_test)
+    sub.add_parser("build-dashboard").set_defaults(func=cmd_build_dashboard)
     args = parser.parse_args()
     return args.func(args)
 

@@ -24,3 +24,8 @@ Thumbs.db
 
 # Dashboard: keep web/dist (judges need no Node), ignore installs
 web/node_modules/
+web/.output/
+web/dist/
+web/.wrangler/
+web/.tanstack/
+web/.nitro/

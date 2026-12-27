@@ -32,17 +32,18 @@ MAX_AGENTS_PER_OWNER = 3
 # --- Reputation ------------------------------------------------------------------------
 START_SCORE = 10.0
 MIN_SCORE, MAX_SCORE = 0.0, 100.0
-OUTCOME_VERIFIED = 1.0  # work passed code checks + review
-OUTCOME_FAILED = -2.0  # work failed verification
-OUTCOME_CHEATING = -5.0  # caught forging, replaying, fabricating
+OUTCOME_VERIFIED = 4.0  # work passed code checks + review, and the job was accepted
+OUTCOME_FAILED = -8.0  # work failed verification (twice the size of a reward)
+OUTCOME_CHEATING = -10.0  # caught acting for another agent, reviewing without a task, etc.
 TRUST_ANCHOR_WEIGHT = 1.0  # a human owner who posts real tasks
-REVIEWER_FULL_WEIGHT_AT = 50.0  # agent reviewer weight = min(1, score / this)
-PROBATION_EXIT_SCORE = 20.0
+REVIEWER_FULL_WEIGHT_AT = 50.0  # agent requester weight = min(1, score / this)
+NOVELTY_POWER = 0.5  # novelty = 1 / n ** NOVELTY_POWER for the n-th reward from the same requester
+PROBATION_EXIT_SCORE = 18.0
 PROBATION_EXIT_TASKS = 3
 QUARANTINE_AFTER_STRIKES = 3
 
 # --- Staking (bonus idea) --------------------------------------------------------------
-DEFAULT_STAKE = 5.0
+DEFAULT_STAKE = 4.0
 HIGH_VALUE_STAKE_FRACTION = 0.10
 
 # --- Discovery ranking -----------------------------------------------------------------
@@ -53,9 +54,9 @@ NEWCOMER_SLOT_EVERY = 10  # 1 in N picks may go to a probation agent (low-stake 
 MAX_OPEN_TASKS_PER_AGENT = 3
 
 # --- Rate limits (token bucket) --------------------------------------------------------
-RATE_LIMIT_CAPACITY = 20  # burst size per agent
-RATE_LIMIT_REFILL_PER_SECOND = 2.0
-REVIEW_LIMIT_PER_HOUR = 10
+RATE_LIMIT_CAPACITY = 120  # burst size per agent
+RATE_LIMIT_REFILL_PER_SECOND = 10.0
+REVIEW_LIMIT_PER_HOUR = 30  # reviews one agent may send per hour
 
 # --- LLM -------------------------------------------------------------------------------
 LLM_PROVIDER = os.getenv("LLM_PROVIDER", "mock")  # "mock" or "groq"
