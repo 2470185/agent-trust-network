@@ -11,7 +11,7 @@ from agents.runtime import network
 from agents.world import build_world, run_job
 from attacks import ATTACKS
 
-WIDTH = 78
+WIDTH = 88
 
 
 def caption(scene: str, lines: list[str]) -> None:

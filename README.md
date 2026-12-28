@@ -10,6 +10,13 @@ needed: the default LLM is a deterministic mock, so every run gives the same res
 
 ![Mission control dashboard: live agents, verified tasks, blocked attacks and the signed activity log](docs/dashboard.png)
 
+## Demo video
+
+[![Captioned demo: signed identity, teamwork, the 3 attacks and human control](docs/demo.gif)](docs/demo.mp4)
+
+Click the GIF for the full captioned video (about 2 minutes, [docs/demo.mp4](docs/demo.mp4)). It is built from a real
+`python run.py walkthrough` run plus screenshots of the live dashboard (`tools/make_video.py`).
+
 ## Quick start on Windows (double-click)
 
 | File | What it does |
