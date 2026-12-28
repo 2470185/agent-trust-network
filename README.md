@@ -14,8 +14,10 @@ needed: the default LLM is a deterministic mock, so every run gives the same res
 
 [![Captioned demo: signed identity, teamwork, the 3 attacks and human control](docs/demo.gif)](docs/demo.mp4)
 
-Click the GIF for the full captioned video (about 2 minutes, [docs/demo.mp4](docs/demo.mp4)). It is built from a real
-`python run.py walkthrough` run plus screenshots of the live dashboard (`tools/make_video.py`).
+Click the GIF for the full captioned video (about 2 minutes, [docs/demo.mp4](docs/demo.mp4)): a click-through of the live
+dashboard running at 127.0.0.1:8000, captured in Chrome with captions on each step (`tools/make_live_video.py`).
+The terminal side, with every attack attempt and refusal, is in [docs/walkthrough.mp4](docs/walkthrough.mp4)
+(`python run.py walkthrough`, `tools/make_video.py`).
 
 ## Quick start on Windows (double-click)
 
