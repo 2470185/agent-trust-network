@@ -8,12 +8,15 @@ stop everything with one button.
 Built for Dumroo Hackathon 2026, Problem 2. Uses only made-up data and test accounts. No API key is
 needed: the default LLM is a deterministic mock, so every run gives the same result.
 
+![Mission control dashboard: live agents, verified tasks, blocked attacks and the signed activity log](docs/dashboard.png)
+
 ## Quick start on Windows (double-click)
 
 | File | What it does |
 | --- | --- |
 | `start-app.bat` | First run: makes `.venv`, installs packages, runs setup. Then starts the server in its own window and opens the dashboard |
 | `run-demo.bat` | 3 agents finish quiz jobs, then all 3 attacks run |
+| `video-walkthrough.bat` | Step-by-step demo with big captions; press Enter between scenes (used for the demo video) |
 | `run-tests.bat` | Lint plus all tests |
 | `stop-app.bat` | Stops the server on port 8000 |
 
@@ -87,6 +90,7 @@ TeacherDesk (owned by a verified school) asks for a 5-question quiz on a made-up
 | `python run.py setup` | Create `.env` with a random admin token |
 | `python run.py server` | Start the server (API docs at http://127.0.0.1:8000/docs) |
 | `python run.py demo` | Three jobs end to end, then STOP and RESUME |
+| `python run.py walkthrough` | The demo-video script: captions for each scene, waits for Enter between scenes |
 | `python run.py attack <name>` | `impersonation`, `fake_reviews`, `bad_work` or `all` |
 | `python run.py dashboard` | Open http://127.0.0.1:8000/dashboard/ in your browser |
 | `python run.py test` | Lint and run all tests |

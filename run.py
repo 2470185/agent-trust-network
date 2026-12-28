@@ -52,6 +52,13 @@ def cmd_demo(_: argparse.Namespace) -> int:
     return main()
 
 
+def cmd_walkthrough(_: argparse.Namespace) -> int:
+    """The demo video script: captions for each scene, waits for Enter between scenes."""
+    from agents.walkthrough import main
+
+    return main()
+
+
 def cmd_dashboard(_: argparse.Namespace) -> int:
     """Open the dashboard. The server serves the built Lovable app at /dashboard/."""
     import webbrowser
@@ -129,6 +136,7 @@ def main() -> int:
     sub.add_parser("setup").set_defaults(func=cmd_setup)
     sub.add_parser("server").set_defaults(func=cmd_server)
     sub.add_parser("demo").set_defaults(func=cmd_demo)
+    sub.add_parser("walkthrough").set_defaults(func=cmd_walkthrough)
     sub.add_parser("dashboard").set_defaults(func=cmd_dashboard)
     attack = sub.add_parser("attack")
     attack.add_argument("name", choices=(*ATTACKS, "all"))
