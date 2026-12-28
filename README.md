@@ -8,6 +8,15 @@ stop everything with one button.
 Built for Dumroo Hackathon 2026, Problem 2. Uses only made-up data and test accounts. No API key is
 needed: the default LLM is a deterministic mock, so every run gives the same result.
 
+## Quick start on Windows (double-click)
+
+| File | What it does |
+| --- | --- |
+| `start-app.bat` | First run: makes `.venv`, installs packages, runs setup. Then starts the server in its own window and opens the dashboard |
+| `run-demo.bat` | 3 agents finish quiz jobs, then all 3 attacks run |
+| `run-tests.bat` | Lint plus all tests |
+| `stop-app.bat` | Stops the server on port 8000 |
+
 ## Setup (Windows, macOS or Linux)
 
 Needs Python 3.11 or newer.
