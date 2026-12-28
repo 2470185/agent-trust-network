@@ -1,6 +1,6 @@
+# ruff: noqa: E501  (caption text reads better unbroken)
 """Builds a captioned demo video from a real walkthrough run and real dashboard screenshots."""
 import re
-import subprocess
 import sys
 import textwrap
 from pathlib import Path
